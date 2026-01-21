@@ -12,7 +12,7 @@ def handtype(hand):
 def play():
     play = True
     while play:
-        hand_of_god = random.randint(0, 3) # Rock, paper, scissors
+        hand_of_god = random.randint(0, 2) # Rock, paper, scissors
         print("Rock, paper, scissors. Decide your fate (Or Q to quit):")
         player_hand = input()
 
@@ -26,13 +26,14 @@ def play():
             case "scissors":
                 player_choice = 2
             case "q":
+                print("Bye bye!")
                 play = False
                 continue
             case _:
                 print("You need to pick something that makes sense.")
                 continue
 
-        print(f"You played {handtype(player_hand)} VS. {handtype(hand_of_god)}.")
+        print(f"You played {handtype(player_choice)} VS. {handtype(hand_of_god)}.")
 
         if player_choice == hand_of_god:
             print("It's a tie...")
